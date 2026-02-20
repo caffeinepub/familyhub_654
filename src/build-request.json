@@ -1,0 +1,184 @@
+{
+  "kind": "build_request",
+  "title": "Add business manager dashboard for enrollment and revenue tracking",
+  "projectName": "FamilyHub Business Manager",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create backend data model to store enrollment metrics including total enrolled people count, active users, and enrollment date tracking",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "MANAGE THE NO. OF PEOPLE ENROLED"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores enrollment count for each family",
+        "Enrollment timestamp is recorded for each member",
+        "Active vs inactive member status is trackable"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create backend data model to store revenue metrics including total revenue, revenue per family, payment dates, and subscription status",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "REVENUE"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Revenue data is stored per family",
+        "Payment history with dates is maintained",
+        "Subscription tiers and pricing are recorded"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add backend queries to retrieve aggregated business metrics including total enrolled users across all families, total revenue, monthly recurring revenue (MRR), and growth rates",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "MANAGE THE NO. OF PEOPLE ENROLED REVENUE AND MANY MORE THINGS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Query returns total enrolled users count",
+        "Query returns total revenue and MRR",
+        "Query calculates month-over-month growth rates"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a new BusinessManager page component accessible from the main navigation that displays key metrics in stat cards: total enrolled people, total families, total revenue, and MRR",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "BUSINESS MANAGER THROUGH WHICH I CAN MANAGE"
+        ]
+      },
+      "acceptanceCriteria": [
+        "BusinessManager tab appears in navigation",
+        "Stat cards display enrollment and revenue metrics",
+        "Page uses the same styling patterns as Dashboard component"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add enrollment trends chart to BusinessManager page showing growth of enrolled users over time using the TrendChart component with monthly granularity",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "MANAGE THE NO. OF PEOPLE ENROLED"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Line chart displays enrollment growth over last 12 months",
+        "Chart updates when new enrollments occur",
+        "Chart uses existing TrendChart component for consistency"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add revenue trends chart to BusinessManager page showing revenue growth over time with monthly breakdown using the TrendChart component",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "REVENUE"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bar chart displays monthly revenue for last 12 months",
+        "Chart shows both total revenue and MRR",
+        "Chart uses existing TrendChart component styling"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add a data table to BusinessManager page listing all families with columns for family name, enrollment date, member count, subscription status, and total revenue per family",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "MANAGE THE NO. OF PEOPLE ENROLED REVENUE AND MANY MORE THINGS LINKED TO FAMILYHUB"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table displays all families with key metrics",
+        "Table is sortable by each column",
+        "Table uses existing DataTable component"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add React Query hooks for fetching business metrics including useBusinessMetrics, useEnrollmentTrends, useRevenueTrends, and useFamilyList following existing query hook patterns",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hooks fetch data from backend business manager queries",
+        "Hooks implement proper loading and error states",
+        "Hooks follow existing useQueries.ts patterns"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add business manager navigation tab to Layout component tab configuration in constants.ts, positioned after Settings tab, with admin-only access control",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12"
+        ],
+        "quotes": [
+          "BUSINESS MANAGER"
+        ]
+      },
+      "acceptanceCriteria": [
+        "BusinessManager tab appears in desktop sidebar and mobile menu",
+        "Tab is only visible to admin users",
+        "Tab uses appropriate icon (e.g., TrendingUp or BarChart)"
+      ]
+    }
+  ],
+  "constraints": [
+    "Business manager features must only be accessible to admin users",
+    "Use existing StatCard, TrendChart, and DataTable components for consistency",
+    "Follow the single-actor architecture pattern used throughout the backend",
+    "Maintain the existing color scheme and styling patterns from Dashboard"
+  ],
+  "nonGoals": [
+    "Integration with external payment processors like Stripe",
+    "Real-time revenue updates or webhooks",
+    "Multi-currency support",
+    "Detailed financial reporting beyond enrollment and revenue metrics",
+    "Export functionality for business metrics (can be added later if needed)"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

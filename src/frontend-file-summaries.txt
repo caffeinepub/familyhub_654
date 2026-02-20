@@ -1,0 +1,10 @@
+{
+  "frontend/src/constants.ts": "Defines app-wide constants including moods, colors, avatars, categories, and tab configuration with admin-only Business Manager tab.",
+  "frontend/src/components/AuthenticatedApp.tsx": "Main authenticated app component that routes between different pages based on active tab and checks admin status for Business Manager access.",
+  "frontend/src/components/BusinessManagerPage.tsx": "Business Manager dashboard displaying enrollment metrics, revenue trends, and family overview table with admin-only access.",
+  "frontend/src/components/Layout.tsx": "App layout component with responsive sidebar navigation that filters tabs based on admin status and includes Business Manager icon.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including new business metrics hooks (useBusinessMetrics, useEnrollmentTrends, useRevenueTrends, useFamilyList) and useIsAdmin hook.",
+  "frontend/src/components/shared/EmptyState.tsx": "Reusable empty state component displaying icon, title, description, and optional action button for empty data scenarios.",
+  "frontend/src/utils/chartColors.ts": "Centralized chart color definitions using OKLCH color system including event and meal colors for consistent theming across all charts.",
+  "frontend/src/components/SettingsPage.tsx": "Settings page component for managing family data with overview statistics, sample data generation, usage progress bars, and data clearing functionality with proper bigint to number conversions."
+}

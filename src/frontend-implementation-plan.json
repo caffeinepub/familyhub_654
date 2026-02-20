@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add business manager dashboard for enrollment and revenue tracking",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Create BusinessManager page component with key metrics stat cards",
+      "acceptanceCriteria": [
+        "BusinessManager tab appears in navigation",
+        "Stat cards display enrollment and revenue metrics",
+        "Page uses the same styling patterns as Dashboard component"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BusinessManagerPage.tsx",
+          "operation": "create",
+          "description": "Create new BusinessManager page component that displays key business metrics in stat cards including total enrolled people, total families, total revenue, and MRR. Use the existing StatCard component for consistency with Dashboard. Fetch data using the useBusinessMetrics hook. Include loading and error states. Follow the same layout patterns as Dashboard.tsx with PageCard wrapper and responsive grid for stat cards."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add enrollment trends chart showing user growth over time",
+      "acceptanceCriteria": [
+        "Line chart displays enrollment growth over last 12 months",
+        "Chart updates when new enrollments occur",
+        "Chart uses existing TrendChart component for consistency"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BusinessManagerPage.tsx",
+          "operation": "modify",
+          "description": "Add enrollment trends visualization to BusinessManagerPage using the existing TrendChart component with type='line'. Fetch enrollment trend data using the useEnrollmentTrends hook. Display monthly granularity for the last 12 months. Use chartColors utility for consistent theming. Position chart below stat cards in a PageCard with appropriate title 'Enrollment Growth'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add revenue trends chart with monthly breakdown",
+      "acceptanceCriteria": [
+        "Bar chart displays monthly revenue for last 12 months",
+        "Chart shows both total revenue and MRR",
+        "Chart uses existing TrendChart component styling"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BusinessManagerPage.tsx",
+          "operation": "modify",
+          "description": "Add revenue trends visualization to BusinessManagerPage using the existing TrendChart component with type='bar'. Fetch revenue trend data using the useRevenueTrends hook. Display monthly revenue and MRR for the last 12 months. Use chartColors utility for consistent theming. Position chart below enrollment chart in a PageCard with title 'Revenue Trends'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add family data table with enrollment and revenue details",
+      "acceptanceCriteria": [
+        "Table displays all families with key metrics",
+        "Table is sortable by each column",
+        "Table uses existing DataTable component"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BusinessManagerPage.tsx",
+          "operation": "modify",
+          "description": "Add family list table to BusinessManagerPage using the existing DataTable component. Fetch family data using the useFamilyList hook. Configure columns for family name, enrollment date (formatted using dateHelpers), member count, subscription status, and total revenue per family. Enable sorting on all columns. Position table below charts in a PageCard with title 'Family Overview'. Handle empty state with EmptyState component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add React Query hooks for business metrics data fetching",
+      "acceptanceCriteria": [
+        "Hooks fetch data from backend business manager queries",
+        "Hooks implement proper loading and error states",
+        "Hooks follow existing useQueries.ts patterns"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add four new React Query hooks following existing patterns: useBusinessMetrics (fetches total enrolled users, total families, total revenue, MRR), useEnrollmentTrends (fetches monthly enrollment data for last 12 months), useRevenueTrends (fetches monthly revenue and MRR data), and useFamilyList (fetches all families with enrollment date, member count, subscription status, revenue). Each hook should use useActor to access the backend, implement proper enabled logic, loading states, and error handling. Use appropriate queryKeys like ['businessMetrics'], ['enrollmentTrends'], ['revenueTrends'], ['familyList']. Include proper TypeScript types for return data matching backend interface."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add BusinessManager navigation tab with admin-only access",
+      "acceptanceCriteria": [
+        "BusinessManager tab appears in desktop sidebar and mobile menu",
+        "Tab is only visible to admin users",
+        "Tab uses appropriate icon (e.g., TrendingUp or BarChart)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants.ts",
+          "operation": "modify",
+          "description": "Add BusinessManager tab configuration to the TAB_CONFIG array in constants.ts. Position it after the Settings tab. Use 'Business Manager' as the label, 'business-manager' as the id, and import TrendingUp icon from lucide-react. Set adminOnly property to true to restrict visibility to admin users only. This ensures the tab appears in both desktop sidebar and mobile menu navigation managed by Layout.tsx."
+        },
+        {
+          "path": "frontend/src/components/AuthenticatedApp.tsx",
+          "operation": "modify",
+          "description": "Wire the BusinessManager page into the app routing by adding a conditional render for when activeTab === 'business-manager'. Import BusinessManagerPage component and render it alongside other tab pages (Dashboard, Family, Mood, etc.). Ensure the tab only renders for admin users by checking the user role from useCallerUserRole hook before displaying the page content."
+        }
+      ]
+    }
+  ]
+}

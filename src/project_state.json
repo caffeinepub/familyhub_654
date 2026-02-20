@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Business management app for tracking FamilyHub enrollments, revenue, and related metrics",
+  "architectural_notes": [
+    "Business management app linked to FamilyHub data"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-new-businessmanager-page-component-accessible-from-the-main-navigation-that-displays-key-metrics-in-stat-cards-total-enrolled-people-total-families-total-revenue-and-mrr",
+      "title": "Create a new BusinessManager page component accessible from the main navigation that displays key metrics in stat cards: total enrolled people, total families, total revenue, and MRR",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-enrollment-trends-chart-to-businessmanager-page-showing-growth-of-enrolled-users-over-time-using-the-trendchart-component-with-monthly-granularity",
+      "title": "Add enrollment trends chart to BusinessManager page showing growth of enrolled users over time using the TrendChart component with monthly granularity",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-revenue-trends-chart-to-businessmanager-page-showing-revenue-growth-over-time-with-monthly-breakdown-using-the-trendchart-component",
+      "title": "Add revenue trends chart to BusinessManager page showing revenue growth over time with monthly breakdown using the TrendChart component",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-data-table-to-businessmanager-page-listing-all-families-with-columns-for-family-name-enrollment-date-member-count-subscription-status-and-total-revenue-per-family",
+      "title": "Add a data table to BusinessManager page listing all families with columns for family name, enrollment date, member count, subscription status, and total revenue per family",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-react-query-hooks-for-fetching-business-metrics-including-usebusinessmetrics-useenrollmenttrends-userevenuetrends-and-usefamilylist-following-existing-query-hook-patterns",
+      "title": "Add React Query hooks for fetching business metrics including useBusinessMetrics, useEnrollmentTrends, useRevenueTrends, and useFamilyList following existing query hook patterns",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-business-manager-navigation-tab-to-layout-component-tab-configuration-in-constants-ts-positioned-after-settings-tab-with-admin-only-access-control",
+      "title": "Add business manager navigation tab to Layout component tab configuration in constants.ts, positioned after Settings tab, with admin-only access control",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Track number of people enrolled",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Track revenue",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Business manager dashboard for FamilyHub metrics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create backend data model to store enrollment metrics including total enrolled people count, active users, and enrollment date tracking",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create backend data model to store revenue metrics including total revenue, revenue per family, payment dates, and subscription status",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add backend queries to retrieve aggregated business metrics including total enrolled users across all families, total revenue, monthly recurring revenue (MRR), and growth rates",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Business Manager",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,67 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-20T03:14:44.048Z",
+  "summary": "The diff implements comprehensive frontend components and backend queries for the Business Manager dashboard with enrollment and revenue tracking. However, backend data models for storing enrollment and revenue metrics (REQ-1, REQ-2) are not evident in the diff. The frontend implementation is complete with all required UI components, charts, hooks, and navigation.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Create backend data model to store enrollment metrics including total enrolled people count, active users, and enrollment date tracking",
+      "reason": "The backend/main.mo changes show existing FamilyMember and Family types but do not show new fields or structures specifically for tracking enrollment count per family, enrollment timestamps per member, or active vs inactive member status as dedicated enrollment metrics. The diff is truncated, so if these fields exist, they are not visible in the provided summary.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Create backend data model to store revenue metrics including total revenue, revenue per family, payment dates, and subscription status",
+      "reason": "No revenue-related data structures (revenue per family, payment history with dates, subscription tiers/pricing) are visible in the backend/main.mo diff. The backend types shown (Family, FamilyMember, etc.) do not include revenue or subscription fields. The diff may be truncated, but no evidence of revenue data models is present.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Add backend queries to retrieve aggregated business metrics including total enrolled users across all families, total revenue, monthly recurring revenue (MRR), and growth rates",
+      "reason": "While frontend hooks (useBusinessMetrics, useEnrollmentTrends, useRevenueTrends, useFamilyList) are implemented, the corresponding backend query functions are not visible in the provided backend/main.mo diff. The diff is truncated and does not show query implementations that would return business metrics, MRR, or growth rates.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "URL parameter utility functions for extracting and managing URL parameters with hash-based routing support",
+      "reason": "The urlParams.ts utility file with functions like getUrlParameter, storeSessionParameter, getPersistedUrlParameter, etc. was not requested in any requirement. This appears to be infrastructure added for admin token handling but was not part of the BuildRequest scope.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts"
+      ]
+    },
+    {
+      "description": "Chart colors utility with OKLCH color system",
+      "reason": "While the BuildRequest mentioned using existing color schemes and styling patterns, a new chartColors.ts utility with OKLCH color definitions for events and meals was created. The requirement was to follow existing patterns, not create new color utilities.",
+      "evidence": [
+        "frontend/src/utils/chartColors.ts"
+      ]
+    }
+  ],
+  "confidence": 0.7,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/AuthenticatedApp.tsx",
+    "frontend/src/components/BusinessManagerPage.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/SettingsPage.tsx",
+    "frontend/src/components/shared/EmptyState.tsx",
+    "frontend/src/constants.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/chartColors.ts",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

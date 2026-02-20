@@ -1,0 +1,120 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-new-businessmanager-page-component-accessible-from-the-main-navigation-that-displays-key-metrics-in-stat-cards-total-enrolled-people-total-families-total-revenue-and-mrr",
+      "featureTitle": "Create a new BusinessManager page component accessible from the main navigation that displays key metrics in stat cards: total enrolled people, total families, total revenue, and MRR",
+      "files": [
+        "frontend/src/components/BusinessManagerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-enrollment-trends-chart-to-businessmanager-page-showing-growth-of-enrolled-users-over-time-using-the-trendchart-component-with-monthly-granularity",
+      "featureTitle": "Add enrollment trends chart to BusinessManager page showing growth of enrolled users over time using the TrendChart component with monthly granularity",
+      "files": [
+        "frontend/src/components/BusinessManagerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-revenue-trends-chart-to-businessmanager-page-showing-revenue-growth-over-time-with-monthly-breakdown-using-the-trendchart-component",
+      "featureTitle": "Add revenue trends chart to BusinessManager page showing revenue growth over time with monthly breakdown using the TrendChart component",
+      "files": [
+        "frontend/src/components/BusinessManagerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-data-table-to-businessmanager-page-listing-all-families-with-columns-for-family-name-enrollment-date-member-count-subscription-status-and-total-revenue-per-family",
+      "featureTitle": "Add a data table to BusinessManager page listing all families with columns for family name, enrollment date, member count, subscription status, and total revenue per family",
+      "files": [
+        "frontend/src/components/BusinessManagerPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-react-query-hooks-for-fetching-business-metrics-including-usebusinessmetrics-useenrollmenttrends-userevenuetrends-and-usefamilylist-following-existing-query-hook-patterns",
+      "featureTitle": "Add React Query hooks for fetching business metrics including useBusinessMetrics, useEnrollmentTrends, useRevenueTrends, and useFamilyList following existing query hook patterns",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-business-manager-navigation-tab-to-layout-component-tab-configuration-in-constants-ts-positioned-after-settings-tab-with-admin-only-access-control",
+      "featureTitle": "Add business manager navigation tab to Layout component tab configuration in constants.ts, positioned after Settings tab, with admin-only access control",
+      "files": [
+        "frontend/src/components/AuthenticatedApp.tsx",
+        "frontend/src/constants.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "build-template-react@1.0.0",
+        "shadcn-ui@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
